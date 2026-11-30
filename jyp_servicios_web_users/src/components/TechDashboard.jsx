@@ -17,6 +17,7 @@ import { TechLoader } from "./common/TechLoader";
 import { formatDateShort } from "../services/formatters";
 import { toast } from "react-hot-toast";
 import { getAppointmentStatus } from "../config/status";
+import ServicesModule from "./ServicesModule";
 
 /* ── Stat Card Component ───────────────────────────────────────── */
 /* ── Stat Card Component ───────────────────────────────────────── */
@@ -478,7 +479,17 @@ const TechDashboard = () => {
         </div>
       </div>
 
-      {/* ── 5. APPOINTMENTS LIST ──────────────────────────────── */}
+      {/* ── 5. SERVICIOS OFRECIDOS ────────────────────────────── */}
+      <section className="jyp-section">
+        <ServicesModule
+          ownerType="technician"
+          ownerId={user?.id || user?.userId}
+          title="Servicios que ofreces"
+          subtitle="Selecciona los servicios del catálogo general o crea uno propio. Los clientes podrán encontrarte buscando ese servicio."
+        />
+      </section>
+
+      {/* ── 6. APPOINTMENTS LIST ──────────────────────────────── */}
       <section className="jyp-section">
         <div className="jyp-section-header jyp-section-header-row">
           <div>

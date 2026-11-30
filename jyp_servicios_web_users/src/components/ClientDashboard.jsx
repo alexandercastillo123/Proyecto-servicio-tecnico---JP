@@ -572,7 +572,7 @@ const ClientDashboard = () => {
             </div>
           ))}
 
-          {/* Tarjeta Destacada: Tienda Virtual de Repuestos Oficiales */}
+          {/* Tarjeta Destacada: Tienda Oficial JyP */}
           <div className="jyp-card flex flex-col justify-between hover:border-blue-500/40">
             <div className="space-y-3">
               <div className="flex items-center gap-3">
@@ -580,12 +580,12 @@ const ClientDashboard = () => {
                   <Package size={20} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-sm text-white">Tienda de Repuestos</h4>
-                  <span className="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Originales Garantizados</span>
+                  <h4 className="font-bold text-sm text-white">Tienda Oficial JyP</h4>
+                  <span className="text-[10px] font-bold text-blue-400 uppercase tracking-wider">Repuestos & Maquinaria</span>
                 </div>
               </div>
               <p className="text-xs text-slate-400 leading-relaxed">
-                Pantallas, baterías, cargadores, discos NVMe y componentes para laptops y computadoras.
+                Repuestos, maquinaria y herramientas con garantía JyP. Compra en nuestra tienda oficial.
               </p>
             </div>
 
@@ -596,7 +596,7 @@ const ClientDashboard = () => {
                 className="jyp-btn-primary w-full text-xs py-2.5"
               >
                 <Package size={14} />
-                <span>Explorar Catálogo</span>
+                <span>Visitar tienda oficial</span>
               </button>
             </div>
           </div>

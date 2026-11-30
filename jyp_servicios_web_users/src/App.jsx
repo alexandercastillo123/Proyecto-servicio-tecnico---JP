@@ -20,7 +20,6 @@ import StoreCreate from './components/StoreCreate';
 import StoreList from './components/StoreList';
 import StoreProfile from './components/StoreProfile';
 import OrderList from './components/OrderList';
-import OrderFlowWizard from './components/OrderFlowWizard';
 import StoreMarketplace from './components/StoreMarketplace';
 import Notifications from './components/Notifications';
 import ScheduleManagement from './components/ScheduleManagement';
@@ -184,7 +183,6 @@ function App() {
           <Route path="chat"                  element={<Chat />} />
           <Route path="profile"               element={<ProfileEdit />} />
           <Route path="orders"                element={<OrderList />} />
-          <Route path="order/new"             element={<OrderFlowWizard />} />
           <Route path="notifications"         element={<Notifications />} />
           <Route path="schedule"              element={<ScheduleManagement />} />
           <Route path="change-password"       element={<ChangePassword />} />

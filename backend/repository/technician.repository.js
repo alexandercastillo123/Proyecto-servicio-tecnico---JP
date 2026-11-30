@@ -12,7 +12,10 @@ const TECH_SELECT = `
         up.person_type, up.names, up.surnames, up.dni,
         up.company_name, up.ruc, up.reference_address,
         up.rating, up.reviews_count,
-        up.latitude, up.longitude, up.description
+        up.latitude, up.longitude, up.description,
+        (SELECT GROUP_CONCAT(s.name SEPARATOR ', ')
+         FROM technician_services ts JOIN services s ON ts.service_id = s.id
+         WHERE ts.technician_id = u.id AND s.is_active = TRUE) AS service_names
     FROM users u
     INNER JOIN user_profiles up ON u.id = up.user_id
     WHERE u.role = 'tech'
@@ -22,23 +25,31 @@ const SCHEDULE_ORDER = `ORDER BY FIELD(day_of_week, 'Monday','Tuesday','Wednesda
 
 // ─── Technicians ──────────────────────────────────────────────────────────────
 
-const findAll = async ({ city, minRating, limit, offset }) => {
+const findAll = async ({ city, minRating, limit, offset, serviceId }) => {
     let sql = `${TECH_SELECT} AND (up.is_available IS NULL OR up.is_available = TRUE)`;
     const params = [];
     if (city) { sql += ' AND up.city = ?'; params.push(city); }
     if (minRating) { sql += ' AND up.rating >= ?'; params.push(parseFloat(minRating)); }
+    if (serviceId) {
+        sql += ' AND EXISTS (SELECT 1 FROM technician_services ts WHERE ts.technician_id = u.id AND ts.service_id = ?)';
+        params.push(serviceId);
+    }
     sql += ` ORDER BY up.rating DESC, up.reviews_count DESC LIMIT ? OFFSET ?`;
     params.push(parseInt(limit), parseInt(offset));
     const [rows] = await pool.query(sql, params);
     return rows;
 };
 
-const countAll = async ({ city, minRating }) => {
+const countAll = async ({ city, minRating, serviceId }) => {
     let sql = `SELECT COUNT(*) as total FROM users u INNER JOIN user_profiles up ON u.id = up.user_id
                WHERE u.role = 'tech' AND (up.is_available IS NULL OR up.is_available = TRUE)`;
     const params = [];
     if (city) { sql += ' AND up.city = ?'; params.push(city); }
     if (minRating) { sql += ' AND up.rating >= ?'; params.push(parseFloat(minRating)); }
+    if (serviceId) {
+        sql += ' AND EXISTS (SELECT 1 FROM technician_services ts WHERE ts.technician_id = u.id AND ts.service_id = ?)';
+        params.push(serviceId);
+    }
     const [rows] = await pool.query(sql, params);
     return rows[0]?.total || 0;
 };
@@ -51,14 +62,16 @@ const findById = async (id) => {
     return rows[0] || null;
 };
 
-const findNearby = async (lat, lng, radius) => {
-    const [rows] = await pool.query(
-        `SELECT
+const findNearby = async (lat, lng, radius, serviceId = null) => {
+    let sql = `SELECT
             u.id, u.email, u.username,
             up.phone, up.profile_image_url, up.address, up.city,
             up.person_type, up.names, up.surnames, up.company_name,
             up.rating, up.reviews_count,
             up.latitude, up.longitude,
+            (SELECT GROUP_CONCAT(s.name SEPARATOR ', ')
+             FROM technician_services ts JOIN services s ON ts.service_id = s.id
+             WHERE ts.technician_id = u.id AND s.is_active = TRUE) AS service_names,
             (6371 * ACOS(GREATEST(-1, LEAST(1,
                 COS(RADIANS(?)) * COS(RADIANS(up.latitude)) * COS(RADIANS(up.longitude) - RADIANS(?)) +
                 SIN(RADIANS(?)) * SIN(RADIANS(up.latitude))
@@ -68,12 +81,15 @@ const findNearby = async (lat, lng, radius) => {
          WHERE u.role = 'tech'
            AND up.latitude IS NOT NULL
            AND up.longitude IS NOT NULL
-           AND (up.is_available IS NULL OR up.is_available = TRUE)
-         HAVING distance_km <= ?
-         ORDER BY distance_km ASC
-         LIMIT 50`,
-        [lat, lng, lat, radius]
-    );
+           AND (up.is_available IS NULL OR up.is_available = TRUE)`;
+    const params = [lat, lng, lat];
+    if (serviceId) {
+        sql += ' AND EXISTS (SELECT 1 FROM technician_services ts WHERE ts.technician_id = u.id AND ts.service_id = ?)';
+        params.push(serviceId);
+    }
+    sql += ' HAVING distance_km <= ? ORDER BY distance_km ASC LIMIT 50';
+    params.push(radius);
+    const [rows] = await pool.query(sql, params);
     return rows;
 };
 

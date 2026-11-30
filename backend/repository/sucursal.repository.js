@@ -7,8 +7,19 @@ const { pool } = require('../config/database');
 
 // ─── Stores ────────────────────────────────────────────────────────────────────
 
-const findAll = async () => {
-    const [rows] = await pool.query(`SELECT * FROM sucursales WHERE status = 'active' ORDER BY created_at DESC`);
+const findAll = async ({ serviceId } = {}) => {
+    let sql = `SELECT s.*,
+            (SELECT GROUP_CONCAT(sv.name SEPARATOR ', ')
+             FROM sucursal_services ss JOIN services sv ON ss.service_id = sv.id
+             WHERE ss.sucursal_id = s.id AND sv.is_active = TRUE) AS service_names
+         FROM sucursales s WHERE s.status = 'active'`;
+    const params = [];
+    if (serviceId) {
+        sql += ' AND EXISTS (SELECT 1 FROM sucursal_services ss WHERE ss.sucursal_id = s.id AND ss.service_id = ?)';
+        params.push(serviceId);
+    }
+    sql += ' ORDER BY s.created_at DESC';
+    const [rows] = await pool.query(sql, params);
     return rows;
 };
 
@@ -22,19 +33,25 @@ const findByUserId = async (userId) => {
     return rows[0] || null;
 };
 
-const findNearby = async (lat, lng, radius) => {
-    const [rows] = await pool.query(
-        `SELECT s.*,
+const findNearby = async (lat, lng, radius, serviceId = null) => {
+    let sql = `SELECT s.*,
+            (SELECT GROUP_CONCAT(sv.name SEPARATOR ', ')
+             FROM sucursal_services ss JOIN services sv ON ss.service_id = sv.id
+             WHERE ss.sucursal_id = s.id AND sv.is_active = TRUE) AS service_names,
             (6371 * ACOS(GREATEST(-1, LEAST(1,
                 COS(RADIANS(?)) * COS(RADIANS(s.latitude)) * COS(RADIANS(s.longitude) - RADIANS(?)) +
                 SIN(RADIANS(?)) * SIN(RADIANS(s.latitude))
             )))) AS distance_km
          FROM sucursales s
-         WHERE s.status = 'active' AND s.latitude IS NOT NULL AND s.longitude IS NOT NULL
-         HAVING distance_km <= ?
-         ORDER BY distance_km ASC LIMIT 50`,
-        [parseFloat(lat), parseFloat(lng), parseFloat(lat), parseFloat(radius)]
-    );
+         WHERE s.status = 'active' AND s.latitude IS NOT NULL AND s.longitude IS NOT NULL`;
+    const params = [parseFloat(lat), parseFloat(lng), parseFloat(lat)];
+    if (serviceId) {
+        sql += ' AND EXISTS (SELECT 1 FROM sucursal_services ss WHERE ss.sucursal_id = s.id AND ss.service_id = ?)';
+        params.push(serviceId);
+    }
+    sql += ' HAVING distance_km <= ? ORDER BY distance_km ASC LIMIT 50';
+    params.push(parseFloat(radius));
+    const [rows] = await pool.query(sql, params);
     return rows;
 };
 

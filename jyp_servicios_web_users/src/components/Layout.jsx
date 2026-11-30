@@ -15,15 +15,8 @@ import { notificationService } from "../services/api";
 /* ──── JyP Brand Logo ───────────────────────────────────────── */
 const JyPLogo = ({ collapsed }) => (
   <Link to="/" className="flex items-center gap-3 overflow-hidden select-none text-decoration-none group">
-    <div
-      className="shrink-0 w-11 h-11 rounded-2xl flex items-center justify-center relative overflow-hidden shadow-lg transition-transform duration-300 group-hover:scale-105"
-      style={{
-        background: "linear-gradient(135deg, #2563EB 0%, #06B6D4 100%)",
-        boxShadow: "0 0 24px rgba(37, 99, 235, 0.45)",
-      }}
-    >
-      <Cpu size={22} className="text-white" strokeWidth={2.3} />
-      <div className="absolute inset-0 bg-white/20 animate-pulse pointer-events-none" />
+    <div className="shrink-0 w-10 h-10 rounded-lg flex items-center justify-center bg-[var(--primary)] text-white transition-colors duration-200 group-hover:bg-[var(--primary-dim)]">
+      <Cpu size={20} strokeWidth={2.2} />
     </div>
 
     <AnimatePresence>
@@ -42,12 +35,12 @@ const JyPLogo = ({ collapsed }) => (
             >
               JyP
             </span>
-            <span className="px-1.5 py-0.5 rounded-md text-[8px] font-black uppercase tracking-wider bg-blue-500/20 text-cyan-300 border border-cyan-400/30">
+            <span className="px-1.5 py-0.5 rounded text-[8px] font-black uppercase tracking-wider bg-white/5 text-[var(--app-sidebar-text-muted)] border border-[var(--app-sidebar-border)]">
               PRO
             </span>
           </div>
           <span
-            className="block text-[9px] font-extrabold uppercase tracking-[0.16em] leading-none mt-1 text-cyan-400 truncate"
+            className="block text-[9px] font-bold uppercase tracking-[0.16em] leading-none mt-1 text-[var(--app-sidebar-text-muted)] truncate"
           >
             Servicios Técnicos
           </span>
@@ -60,14 +53,7 @@ const JyPLogo = ({ collapsed }) => (
 /* ──── Nav badge ────────────────────────────────────────────── */
 const Badge = ({ count }) =>
   count > 0 ? (
-    <span
-      className="ml-auto text-[10px] font-black px-2 py-0.5 rounded-full"
-      style={{
-        background: "var(--error, #EF4444)",
-        color: "#ffffff",
-        boxShadow: "0 0 10px rgba(239, 68, 68, 0.5)",
-      }}
-    >
+    <span className="ml-auto text-[10px] font-bold px-2 py-0.5 rounded text-white bg-[var(--error)]">
       {count}
     </span>
   ) : null;
@@ -151,8 +137,7 @@ const Layout = ({ user, onLogout }) => {
       { path: "/", icon: Home, label: "Inicio" },
       { path: "/technicians", icon: MapPin, label: "Explorar Técnicos" },
       { path: "/appointments", icon: Calendar, label: "Mis Citas" },
-      { path: "/shop", icon: Package, label: "Tienda de Repuestos" },
-      { path: "/order/new", icon: ShoppingCart, label: "Nuevo Pedido" },
+      { path: "/shop", icon: Package, label: "Tienda Oficial JyP" },
       { path: "/stores", icon: Store, label: "Tiendas & Talleres" },
       { path: "/orders", icon: ShoppingCart, label: "Mis Pedidos" },
       { path: "/chat", icon: MessageSquare, label: "Centro de Mensajes", badge: unreadCount },
@@ -169,7 +154,7 @@ const Layout = ({ user, onLogout }) => {
     ],
     store: [
       { path: "/", icon: Home, label: "Inicio" },
-      { path: "/shop", icon: Package, label: "Catálogo & Repuestos" },
+      { path: "/shop", icon: Package, label: "Tienda Oficial" },
       { path: "/orders", icon: ShoppingCart, label: "Pedidos & Ventas" },
       { path: "/chat", icon: MessageSquare, label: "Mensajes", badge: unreadCount },
       { path: "/notifications", icon: Bell, label: "Notificaciones", badge: unreadNotifCount },
@@ -180,10 +165,10 @@ const Layout = ({ user, onLogout }) => {
   const navItems = menus[user?.role] || menus.client;
 
   const roleLabels = {
-    client: { label: "Cliente", color: "bg-blue-500/15 text-blue-400 border-blue-500/30" },
-    tech: { label: "Técnico Certificado", color: "bg-cyan-500/15 text-cyan-300 border-cyan-500/30" },
-    store: { label: "Tienda Oficial", color: "bg-purple-500/15 text-purple-300 border-purple-500/30" },
-    admin: { label: "Administrador", color: "bg-amber-500/15 text-amber-300 border-amber-500/30" },
+    client: { label: "Cliente" },
+    tech: { label: "Técnico Certificado" },
+    store: { label: "Tienda Oficial" },
+    admin: { label: "Administrador" },
   };
   const roleBadge = roleLabels[user?.role] || roleLabels.client;
 
@@ -198,7 +183,7 @@ const Layout = ({ user, onLogout }) => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setMobileOpen(false)}
-              className="fixed inset-0 bg-black/70 backdrop-blur-md z-50 md:hidden"
+              className="fixed inset-0 bg-black/70 z-50 md:hidden"
             />
             <motion.aside
               initial={{ x: "-100%" }}
@@ -211,14 +196,14 @@ const Layout = ({ user, onLogout }) => {
                 <JyPLogo collapsed={false} />
                 <button
                   onClick={() => setMobileOpen(false)}
-                  className="w-9 h-9 rounded-xl flex items-center justify-center bg-white/5 text-slate-400 hover:text-white"
+                  className="w-9 h-9 rounded-lg flex items-center justify-center bg-[var(--app-sidebar-hover)] text-[var(--app-sidebar-text-muted)] hover:text-white border border-[var(--app-sidebar-border)]"
                 >
                   <X size={18} />
                 </button>
               </div>
 
               <nav className="flex-1 px-4 py-6 space-y-1.5 overflow-y-auto no-scrollbar">
-                <p className="px-3 pb-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+                <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--app-sidebar-text-muted)]">
                   Menú Principal
                 </p>
                 {navItems.map((item) => {
@@ -234,15 +219,15 @@ const Layout = ({ user, onLogout }) => {
                         setMobileOpen(false);
                         if (item.path === "/chat") setUnreadCount?.(0);
                       }}
-                      className={`flex items-center gap-3.5 px-4 py-3 rounded-2xl transition-all duration-200 ${
+                      className={`flex items-center gap-3.5 px-4 py-3 rounded-lg transition-colors duration-200 border-l-2 ${
                         active
-                          ? "text-white bg-blue-600/20 border-l-4 border-blue-500 font-bold shadow-[0_0_20px_rgba(37,99,235,0.25)]"
-                          : "text-slate-400 hover:text-white hover:bg-white/5 font-semibold"
+                          ? "bg-[var(--app-sidebar-active)] border-[var(--primary)] text-white font-bold"
+                          : "border-transparent text-[var(--app-sidebar-text-muted)] hover:text-white hover:bg-[var(--app-sidebar-hover)] font-medium"
                       }`}
                     >
                       <Icon
                         size={19}
-                        className={active ? "text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]" : "text-slate-400"}
+                        className={active ? "text-[var(--primary)]" : "text-[var(--app-sidebar-text-muted)]"}
                       />
                       <span className="truncate">{item.label}</span>
                       {item.badge > 0 && <Badge count={item.badge} />}
@@ -251,11 +236,11 @@ const Layout = ({ user, onLogout }) => {
                 })}
               </nav>
 
-              <div className="p-4 border-t border-white/10 space-y-2">
+              <div className="p-4 border-t border-[var(--app-sidebar-border)] space-y-2">
                 <button
                   type="button"
                   onClick={onLogout}
-                  className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-rose-400 hover:bg-rose-500/10 text-sm font-semibold transition-all"
+                  className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-[var(--app-sidebar-text-muted)] hover:text-white hover:bg-[var(--app-sidebar-hover)] text-sm font-semibold transition-colors"
                 >
                   <LogOut size={18} />
                   <span>Cerrar Sesión</span>
@@ -275,7 +260,7 @@ const Layout = ({ user, onLogout }) => {
       >
         {/* Brand Header */}
         <div
-          className="flex items-center px-4 overflow-hidden border-b border-white/10 shrink-0"
+          className="flex items-center px-4 overflow-hidden border-b border-[var(--app-sidebar-border)] shrink-0"
           style={{ height: 72 }}
         >
           <JyPLogo collapsed={collapsed} />
@@ -284,7 +269,7 @@ const Layout = ({ user, onLogout }) => {
         {/* Navigation Links */}
         <nav className="flex-1 px-3.5 py-6 space-y-1.5 overflow-y-auto no-scrollbar">
           {!collapsed && (
-            <p className="px-3 pb-2 text-[10px] font-black uppercase tracking-[0.2em] text-slate-500">
+            <p className="px-3 pb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-[var(--app-sidebar-text-muted)]">
               Navegación
             </p>
           )}
@@ -300,16 +285,16 @@ const Layout = ({ user, onLogout }) => {
                 to={item.path}
                 onClick={() => item.path === "/chat" && setUnreadCount?.(0)}
                 title={collapsed ? item.label : undefined}
-                className={`flex items-center gap-3.5 px-3.5 py-3 rounded-2xl transition-all duration-200 relative group ${
+                className={`flex items-center gap-3.5 px-3.5 py-3 rounded-lg transition-colors duration-200 relative group border-l-2 ${
                   active
-                    ? "text-white bg-blue-600/20 border-l-4 border-blue-500 font-bold shadow-[0_0_20px_rgba(37,99,235,0.2)]"
-                    : "text-slate-400 hover:text-white hover:bg-white/5 border-l-4 border-transparent font-medium"
+                    ? "bg-[var(--app-sidebar-active)] border-[var(--primary)] text-white font-bold"
+                    : "border-transparent text-[var(--app-sidebar-text-muted)] hover:text-white hover:bg-[var(--app-sidebar-hover)] font-medium"
                 }`}
               >
                 <Icon
                   size={19}
                   strokeWidth={active ? 2.4 : 1.8}
-                  className={`shrink-0 ${active ? "text-cyan-400 drop-shadow-[0_0_8px_rgba(6,182,212,0.6)]" : "text-slate-400"}`}
+                  className={`shrink-0 ${active ? "text-[var(--primary)]" : "text-[var(--app-sidebar-text-muted)]"}`}
                 />
                 
                 <AnimatePresence>
@@ -585,7 +570,7 @@ const Layout = ({ user, onLogout }) => {
                 >
                   {[user?.names, user?.surnames].filter(Boolean).join(' ').trim() || user?.username || "Usuario"}
                 </p>
-                <span className={`inline-block px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider border ${roleBadge.color}`}>
+                <span className="inline-block px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider border border-[var(--border-primary)] bg-[var(--primary-subtle)] text-[var(--primary)]">
                   {roleBadge.label}
                 </span>
               </div>

@@ -20,6 +20,7 @@ const sucursalesRoutes = require('./routes/sucursales.routes');
 const adminRoutes = require('./routes/admin.routes');
 const notificationsRoutes = require('./routes/notifications.routes');
 const culqiRoutes = require('./routes/culqi.routes');
+const servicesRoutes = require('./routes/services.routes');
 const appointmentManager = require('./utils/appointmentManager');
 
 const app = express();
@@ -68,6 +69,7 @@ app.use('/api/sucursales', sucursalesRoutes);
 app.use('/api/admin', adminRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/culqi', culqiRoutes);
+app.use('/api/services', servicesRoutes);
 
 // Manejador de ruta no encontrada (404)
 app.use((req, res) => {

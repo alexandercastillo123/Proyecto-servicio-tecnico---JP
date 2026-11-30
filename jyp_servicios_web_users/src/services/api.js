@@ -126,6 +126,21 @@ export const storeService = {
   }),
 };
 
+export const serviceService = {
+  getCatalog: (params) => api.get('/services', { params }),
+  getCategories: () => api.get('/services/categories'),
+  getById: (id) => api.get(`/services/${id}`),
+  create: (data) => api.post('/services', data),
+  update: (id, data) => api.put(`/services/${id}`, data),
+  remove: (id) => api.delete(`/services/${id}`),
+  getStoreServices: (storeId) => api.get(`/services/store/${storeId}`),
+  addStoreService: (storeId, data) => api.post(`/services/store/${storeId}`, data),
+  removeStoreService: (storeId, serviceId) => api.delete(`/services/store/${storeId}/${serviceId}`),
+  getTechnicianServices: (technicianId) => api.get(`/services/technician/${technicianId}`),
+  addTechnicianService: (technicianId, data) => api.post(`/services/technician/${technicianId}`, data),
+  removeTechnicianService: (technicianId, serviceId) => api.delete(`/services/technician/${technicianId}/${serviceId}`),
+};
+
 export const messageService = {
   getConversations: () => api.get('/messages/conversations'),
   getMessages: (userId) => api.get(`/messages/${userId}`),

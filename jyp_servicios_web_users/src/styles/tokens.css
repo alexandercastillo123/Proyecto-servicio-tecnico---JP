@@ -129,10 +129,15 @@
   --shadow-cyan: 0 10px 30px rgba(6, 182, 212, 0.35);
 
   /* Chrome de la aplicación (layout) */
-  --app-sidebar-bg: rgba(9, 15, 29, 0.9);
-  --app-drawer-bg: rgba(11, 18, 32, 0.95);
-  --app-header-bg: rgba(8, 13, 23, 0.85);
-  --app-dock-bg: rgba(8, 13, 23, 0.95);
+  --app-sidebar-bg: #0b1120;
+  --app-drawer-bg: #0b1120;
+  --app-header-bg: #0b1120;
+  --app-dock-bg: #0b1120;
+  --app-sidebar-border: rgba(255, 255, 255, 0.08);
+  --app-sidebar-text: #cbd5e1;
+  --app-sidebar-text-muted: #94a3b8;
+  --app-sidebar-hover: rgba(255, 255, 255, 0.06);
+  --app-sidebar-active: rgba(37, 99, 235, 0.14);
 }
 
 /* ── Tema claro ─────────────────────────────────────────────── */
@@ -173,7 +178,7 @@
 
   /* Chrome de la aplicación en tema claro. La barra lateral
      y el drawer conservan el navy oscuro como contraste. */
-  --app-header-bg: rgba(248, 250, 252, 0.92);
+  --app-header-bg: #ffffff;
   --app-dock-bg: rgba(248, 250, 252, 0.96);
 }
 

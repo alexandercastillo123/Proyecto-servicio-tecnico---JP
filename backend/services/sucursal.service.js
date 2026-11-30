@@ -6,23 +6,25 @@
 const bcrypt = require('bcryptjs');
 const { pool } = require('../config/database');
 const sucursalRepo = require('../repository/sucursal.repository');
+const serviceRepo = require('../repository/service.repository');
 const userRepo = require('../repository/user.repository');
 const notificationService = require('./notification.service');
 const AppError = require('../utils/AppError');
 
 // ─── Stores ────────────────────────────────────────────────────────────────────
 
-const getStores = () => sucursalRepo.findAll();
+const getStores = (filters = {}) => sucursalRepo.findAll(filters);
 
-const getNearbyStores = async (lat, lng, radius = 10) => {
+const getNearbyStores = async (lat, lng, radius = 10, serviceId = null) => {
     if (!lat || !lng) throw new AppError('Se requieren lat y lng.', 400);
-    return sucursalRepo.findNearby(lat, lng, radius);
+    return sucursalRepo.findNearby(lat, lng, radius, serviceId);
 };
 
 const getStoreById = async (id) => {
     const store = await sucursalRepo.findById(id);
     if (!store) throw new AppError('No logramos encontrar la sucursal solicitada.', 404);
-    return store;
+    const services = await serviceRepo.getStoreServices(store.id);
+    return { ...store, services };
 };
 
 const getMyStore = async (userId) => {

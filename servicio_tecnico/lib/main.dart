@@ -10,13 +10,7 @@ import 'core/providers/theme_provider.dart';
 import 'core/providers/realtime_provider.dart';
 import 'core/services/firebase_service.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-
-
-@pragma('vm:entry-point')
-Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
-  // await Firebase.initializeApp(); // Only if needed for background DB access
-  print("Handling a background message: ${message.messageId}");
-}
+import 'package:servicio_tecnico_app/core/services/api_service.dart';
 
 Future<void> main() async {
   HttpOverrides.global = MyHttpOverrides();
@@ -28,9 +22,14 @@ Future<void> main() async {
   // Pre-iniciacion de uso de la camara
   await CameraService().initialize();
 
-  // Inicializar Firebase para notificaciones
+  // Inicializar Firebase para notificaciones push (también con la app cerrada)
   await FirebaseService.initialize();
-  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
+
+  // Si ya hay sesión guardada, registra el token FCM al arrancar.
+  if (ApiService().getToken() != null) {
+    await FirebaseService.setupToken();
+  }
 
   runApp(
     MultiProvider(
@@ -43,6 +42,12 @@ Future<void> main() async {
       child: const MyApp(),
     ),
   );
+
+  // Si la app se abrió tocando una notificación con la app cerrada, navegamos
+  // ya con el router montado.
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    FirebaseService.markAppReady();
+  });
 }
 
 class MyApp extends StatelessWidget {

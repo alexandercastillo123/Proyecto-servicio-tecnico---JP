@@ -29,7 +29,7 @@ class AuthProvider extends ChangeNotifier {
       if (response.success && response.data != null) {
         _user = response.data;
         // Configurar token de notificaciones push (funciona aunque la app esté cerrada)
-        FirebaseService.setupToken();
+        await FirebaseService.setupToken();
         // Inicializar Socket.IO para tiempo real en chat
         final token = _apiService.getToken();
         if (token != null) {
@@ -88,7 +88,7 @@ class AuthProvider extends ChangeNotifier {
     final userId = LocalCacheService.getUserId();
     if (token == null || userId == null) return;
 
-    FirebaseService.setupToken();
+    await FirebaseService.setupToken();
 
     // Restablece la conexión en tiempo real al recuperar la sesión, sin esperar
     // a que se abra alguna vista.

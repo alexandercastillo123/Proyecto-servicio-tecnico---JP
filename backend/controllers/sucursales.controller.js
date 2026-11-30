@@ -6,13 +6,13 @@ const sucursalService = require('../services/sucursal.service');
 // ─── Stores ────────────────────────────────────────────────────────────────────
 
 const getStores = asyncHandler(async (req, res) => {
-    const data = await sucursalService.getStores();
+    const data = await sucursalService.getStores({ serviceId: req.query.serviceId });
     res.json(Respuesta.ok(data, 'Listado de sucursales obtenido con éxito.'));
 });
 
 const getNearbyStores = asyncHandler(async (req, res) => {
-    const { lat, lng, radius } = req.query;
-    const data = await sucursalService.getNearbyStores(lat, lng, radius);
+    const { lat, lng, radius, serviceId } = req.query;
+    const data = await sucursalService.getNearbyStores(lat, lng, radius, serviceId);
     res.json(Respuesta.ok(data, 'Se han localizado las sucursales más cercanas a tu ubicación.'));
 });
 

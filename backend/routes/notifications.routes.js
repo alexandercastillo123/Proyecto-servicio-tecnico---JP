@@ -9,5 +9,6 @@ router.get('/', authenticate, notificationsController.getNotifications);
 router.put('/read-all', authenticate, notificationsController.markAllAsRead);
 router.put('/:id/read', authenticate, notificationsController.markAsRead);
 router.post('/token', authenticate, notificationsController.saveToken);
+router.delete('/token/:token', authenticate, notificationsController.removeToken);
 
 module.exports = router;

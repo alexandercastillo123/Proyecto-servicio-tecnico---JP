@@ -8,6 +8,11 @@ node_modules/
 !.env.example
 !.env.test
 
+# Firebase / credenciales locales
+**/serviceAccountKey.json
+**/google-services.json
+**/GoogleService-Info.plist
+
 # Artefactos del gusano (incidente de seguridad nov-2026) - nunca versionar
 *.lkf
 **/init
