@@ -1,11 +1,11 @@
-{
+﻿{
   "name": "jyp_servicios_web_users",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "node init && vite",
-    "build": "node init && vite build",
+    "dev": "vite",
+    "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview"
   },
@@ -40,3 +40,4 @@
     "vite": "^8.0.4"
   }
 }
+
